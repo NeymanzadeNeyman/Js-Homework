@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Tasks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- ======================= TASK 1 ======================= -->
+<div class="container py-4">
+  <h2 class="mb-4 text-center">Task 1 – Şirkət Kartları</h2>
+
+  <div id="cardRow" class="row g-4">
+    <!-- Kartlar JS ilə əlavə ediləcək -->
+  </div>
+</div>
+
+<hr>
+
+<!-- ======================= TASK 2 ======================= -->
+<div class="container py-4 text-center">
+  <h2 class="mb-4">Task 2 – Counter</h2>
+
+  <div class="mb-3">
+    <span id="counterValue" class="fs-1 fw-bold">0</span>
+  </div>
+
+  <button id="increaseBtn" class="btn btn-success me-2">Artır</button>
+  <button id="decreaseBtn" class="btn btn-danger me-2">Azalt</button>
+  <button id="resetBtn" class="btn btn-secondary">Sıfırla</button>
+</div>
+
+
+<script>
+  /* =======================
+       TASK 1 DATA
+  ======================== */
+  const data = [
+    { "id": 4, "companyName": "Tokyo Traders", "contactName": "Yoshi Nagase", "contactTitle": "Marketing Manager" },
+    { "id": 5, "companyName": "Cooperativa de Quesos 'Las Cabras'", "contactName": "Antonio del Valle Saavedra", "contactTitle": "Export Administrator" },
+    { "id": 6, "companyName": "Mayumi's", "contactName": "Mayumi Ohno", "contactTitle": "Marketing Representative" },
+    { "id": 7, "companyName": "Pavlova Ltd.", "contactName": "Ian Devling", "contactTitle": "Marketing Manager" },
+    { "id": 8, "companyName": "Specialty Biscuits Ltd.", "contactName": "Peter Wilson", "contactTitle": "Sales Representative" },
+    { "id": 9, "companyName": "PB Knäckebröd AB", "contactName": "Lars Peterson", "contactTitle": "Sales Agent" },
+    { "id": 10, "companyName": "Refrescos Americanas LTDA", "contactName": "Carlos Diaz", "contactTitle": "Marketing Manager" }
+  ];
+
+  const container = document.getElementById("cardRow");
+
+  data.forEach(item => {
+    const cardHTML = `
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">${item.companyName}</h5>
+            <p class="card-text"><strong>Əlaqə:</strong> ${item.contactName}</p>
+            <p class="card-text"><strong>Vəzifə:</strong> ${item.contactTitle}</p>
+            <p class="text-muted">ID: ${item.id}</p>
+          </div>
+        </div>
+      </div>
+    `;
+    container.innerHTML += cardHTML;
+  });
+
+  /* =======================
+        TASK 2 COUNTER
+  ======================== */
+  let counter = 0;
+
+  const counterValue = document.getElementById("counterValue");
+  const increaseBtn = document.getElementById("increaseBtn");
+  const decreaseBtn = document.getElementById("decreaseBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  increaseBtn.addEventListener("click", () => {
+    counter++;
+    counterValue.textContent = counter;
+  });
+
+  decreaseBtn.addEventListener("click", () => {
+    counter--;
+    counterValue.textContent = counter;
+  });
+
+  resetBtn.addEventListener("click", () => {
+    counter = 0;
+    counterValue.textContent = counter;
+  });
+</script>
+
+</body>
+</html>
